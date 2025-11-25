@@ -1,0 +1,53 @@
+server {
+    listen 443 ssl;
+    server_name eduid.africa *.eduid.africa;
+
+    ssl_certificate     /etc/pki/wildcard_certificate.crt;
+    ssl_certificate_key /etc/pki/wildcard_certificate.key;
+
+    # SimpleSAMLphp PATH_INFO handler (must be early)
+    include /etc/nginx/snippets/ssp-module.conf;
+
+    # SSP static/front controller under /simplesaml
+    location /simplesaml/ {
+        alias /app/vendor/simplesamlphp/simplesamlphp/www/;
+        index index.php;
+        try_files $uri $uri/ /simplesaml/index.php?$query_string;
+    }
+    location ~ ^/simplesaml/(.+\.php)$ {
+        include fastcgi_params;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_param SCRIPT_FILENAME /app/vendor/simplesamlphp/simplesamlphp/www/$1;
+        fastcgi_param DOCUMENT_ROOT  /app/vendor/simplesamlphp/simplesamlphp/www;
+        fastcgi_param SCRIPT_NAME    /$1;
+        fastcgi_param SIMPLESAMLPHP_CONFIG_DIR /etc/simplesamlphp/config;
+    }
+
+    # IdP metadata shim
+    location = /idp/metadata {
+        include fastcgi_params;
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_param SCRIPT_FILENAME /app/vendor/simplesamlphp/simplesamlphp/www/idp-metadata.php;
+        fastcgi_param DOCUMENT_ROOT  /app/vendor/simplesamlphp/simplesamlphp/www;
+        fastcgi_param SIMPLESAMLPHP_CONFIG_DIR /etc/simplesamlphp/config;
+    }
+
+    # Your Symfony app at /
+    root  /app/web;
+    index index.php index.html index.htm;
+
+    location / {
+        try_files $uri /app.php$is_args$args;
+    }
+    location ~ ^/app\.php(/|$) {
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_split_path_info ^(.+\.php)(/.*)$;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT  $realpath_root;
+        internal;
+    }
+
+    access_log /dev/stdout;
+    error_log  /dev/stdout info;
+}

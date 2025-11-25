@@ -1,0 +1,20 @@
+<?php
+/* SimpleSAMLphp 1.x legacy-style config: uses $config = array(...) */
+$config = array(
+    'baseurlpath'            => 'simplesaml/',
+    'secretsalt'             => 'devsalt1234567890',
+    'auth.adminpassword'     => 'admin',
+    'technicalcontact_email' => 'root@localhost',
+
+    'enable.saml20-idp'      => true,
+    'admin.protectmetadata'  => false,
+
+    'module.enable' => array(
+        'saml'        => true,
+        'exampleauth' => true,
+        'sanitycheck' => true,
+    ),
+
+    'session.cookie.secure'  => false,
+    'debug'                  => true,
+);

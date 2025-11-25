@@ -1,0 +1,20 @@
+# Cache / logs
+**/cache/
+**/logs/
+**/log/
+**/tmp/
+
+# Composer/vendor caches (if any)
+**/vendor/*/.cache/
+
+# Common secret formats
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local override configs (keep templates instead)
+*.local.php
+*.local.yml
+*.local.yaml
+.env.local

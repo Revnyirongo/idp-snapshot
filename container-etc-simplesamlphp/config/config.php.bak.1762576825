@@ -1,0 +1,29 @@
+<?php
+$config = [
+  "baseurlpath"           => "simplesaml/",
+  "secretsalt"            => "e2c4322c41fd703ddf5a7429407fed31",
+  "auth.adminpassword"    => "021227db0260ad05",
+  "timezone"              => "Africa/Blantyre",
+  "metadatadir" => "/etc/simplesamlphp/metadata",
+  "store.type"            => "phpsession",
+  "enable"                => [ "admin" => true ],
+
+  // Turn on core/admin/saml modules
+  "module.enable"         => [
+    "core"        => true,
+    "admin"       => true,
+    "saml"        => true,
+  ],
+
+  // Enable the SAML2 IdP feature
+  "enable.saml20-idp"     => true,
+
+  // Logging: NOTICE=5 (must be an integer)
+  "logging.level"         => 5,
+  "logging.handler"       => "errorlog",
+
+  // Local testing niceties
+  "trusted.url.domains"   => ["localhost","eduid.africa"],
+  "session.cookie.secure" => false
+];
+return $config;

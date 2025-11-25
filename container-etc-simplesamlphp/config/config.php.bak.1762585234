@@ -1,0 +1,26 @@
+<?php
+/**
+ * Minimal legacy-style SimpleSAMLphp config for SSP 1.x
+ * Uses $config = array(...) instead of `return [...]`.
+ */
+$config = array(
+    'baseurlpath'            => 'simplesaml/',
+    'secretsalt'             => 'devsalt1234567890',
+    'auth.adminpassword'     => 'admin',
+    'technicalcontact_email' => 'root@localhost',
+
+    // Enable IdP; make metadata public for dev
+    'enable.saml20-idp'      => true,
+    'admin.protectmetadata'  => false,
+
+    // (Old versions ignore this, but harmless)
+    'module.enable' => array(
+        'saml'        => true,
+        'exampleauth' => true,
+        'sanitycheck' => true,
+    ),
+
+    // Keep cookies/dev defaults simple
+    'session.cookie.secure'  => false,
+    'debug'                  => true,
+);

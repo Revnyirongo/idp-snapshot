@@ -1,0 +1,28 @@
+<?php
+/*
+ * Minimal SimpleSAMLphp config for local dev behind /simplesaml
+ * - Enables SAML IdP and public metadata
+ * - Forces modules (saml, exampleauth, sanitycheck) ON
+ * - Sets baseurlpath to match the Nginx mount
+ */
+return [
+    "baseurlpath"            => "simplesaml/",
+    "secretsalt"             => "devsalt1234567890",
+    "auth.adminpassword"     => "admin",
+    "technicalcontact_email" => "root@localhost",
+
+    // Enable IdP and allow metadata without admin login (dev only!)
+    "enable.saml20-idp"      => true,
+    "admin.protectmetadata"  => false,
+
+    // Force-enable modules regardless of modules/*/enable files
+    "module.enable" => [
+        "saml"         => true,
+        "exampleauth"  => true,
+        "sanitycheck"  => true,
+    ],
+
+    // Minimal session/cookie settings (defaults are fine for dev)
+    "session.cookie.secure"  => false,
+    "debug"                  => true,
+];
